@@ -1,0 +1,6 @@
+# Segredos — nunca versionar
+*.env
+config.json
+*token*
+*secret*
+*credentials*
