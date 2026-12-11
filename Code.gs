@@ -137,9 +137,11 @@ function _log(origem, acao, detalhe) {
 // ------------------------------------------------------------------
 /** Confere o token enviado pelo cliente. Sem token válido, nada é lido nem escrito. */
 function _auth(body) {
-  const esperado = _props().getProperty('API_TOKEN');
-  if (!esperado) throw new Error('API_TOKEN não configurado nas Script Properties.');
-  if (!body || body.token !== esperado) {
+  const props = _props();
+  const token = props.getProperty('API_TOKEN');
+  const pin = props.getProperty('PIN_ACESSO');
+  if (!token && !pin) throw new Error('API_TOKEN ou PIN_ACESSO não configurado nas Script Properties.');
+  if (!body || (body.token !== token && body.token !== pin)) {
     throw new Error('Não autorizado.');
   }
 }
